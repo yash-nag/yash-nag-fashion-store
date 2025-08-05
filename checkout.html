@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: Arial; padding: 20px; background-color: #f4f4f4; }
+    .summary { background: white; padding: 20px; border-radius: 10px; max-width: 500px; margin: auto; }
+    h2 { text-align: center; }
+    p { margin: 10px 0; }
+    .btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 25px;
+      background-color: orange;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <img src="logo.jpg" width="100"
+   <div class="logo"> Yash Fashion Store</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="cart.html">Cart 🛒</a></li>
+      <li><a href="customer-care.html">Customer Care</a></li>
+    </ul>
+  </nav>
+
+
+<div class="summary">
+  <h2>Checkout Summary</h2>
+  <div id="checkoutDetails"></div>
+  <form id="checkout-form" onsubmit="return submitOrder()">
+      <label for="name">Full Name:</label><br />
+      <input type="text" id="name" required><br /><br />
+
+      <label for="address">Shipping Address:</label><br />
+      <textarea id="address" required></textarea><br /><br />
+
+      <label for="phone">Phone Number:</label><br />
+      <input type="tel" id="phone" required><br /><br />
+
+      <label for="payment">Payment Method:</label><br />
+      <select id="payment" required>
+        <option value="">Select</option>
+        <option value="cod">Cash on Delivery</option>
+        <option value="upi">UPI</option>
+        <option value="card">Credit/Debit Card</option>
+      </select><br /><br />
+  <button class="btn" onclick="placeOrder()">Place Order</button>
+</div>
+
+<script>
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const details = document.getElementById("checkoutDetails");
+
+  let total = 0;
+  cart.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
+    details.innerHTML += `
+      <p><strong>${item.name}</strong> (x${item.quantity}) — ₹${itemTotal}</p>
+    `;
+  });
+
+  details.innerHTML += `<hr><p><strong>Total: ₹${total}</strong></p>`;
+
+  function placeOrder() {
+    alert("Order placed successfully!");
+    localStorage.removeItem("cart");
+    window.location.href = "thankyou.html";  // Redirect after placing order
+  }
+</script>
+
+</body>
+</html>

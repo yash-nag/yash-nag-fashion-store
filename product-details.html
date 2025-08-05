@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .product-box {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .product-box img {
+      width: 300px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .product-info {
+      max-width: 600px;
+    }
+
+    .product-info h2 {
+      margin-top: 0;
+    }
+
+    .btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #ff9900;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #e68a00;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+  <img src="logo.jpg" width="100"
+  <div class="logo"> Yash Faishon Store</div>
+  <div class="nav-search">
+      <input type="text" id="searchBox" placeholder="Search products...">
+      <button onclick="searchProduct()">Search</button>
+    </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="login.html">login</a></li>
+    <li><a href="cart.html">Cart 🛒</a></li>
+    <li><a href="customer-care.html">Customer Care</a></li>
+  </ul>
+      
+  
+</nav>
+
+<h1>Product Details</h1>
+<div class="product-box">
+  <img id="productImage" src="" alt="Product Image">
+  <div class="product-info">
+    <h2 id="productName">Product Name</h2>
+    <p id="productPrice">Price: ₹0</p>
+    <p id="productDesc">Description</p>
+    <button class="btn" onclick="addToCart()">Add to Cart</button>
+  </div>
+</div>
+
+<script>
+  // Product data
+  const products = {
+    "tshirt001": {
+      name: "TAGDO Men's Regular Fit Crew Neck Tees",
+      price: 999,
+      image: "p2.jpg",
+      description: "A premium quality cotton tee with stylish fit and breathable fabric. Perfect for summer and casual wear."
+    },
+    "tshirt002": {
+      name: "I Need My Space Graphic T-Shirt",
+      price: 799,
+      image: "p1.jpg",
+      description: "100% cotton black graphic tee with astronaut print. Trendy design for those who love space and comfort."
+    },
+     "tshirt003": {
+      name: "London Hills Men's Cotton Oversized Fit Casual Printed Round Neck, Oversized Longline Drop Shoulder Boho Style T-Shirt",
+      price: 999,
+      image: "p3.jpg",
+      description: "A premium quality cotton tee with stylish fit and breathable fabric. Perfect for summer and casual wear."
+    },
+     "tshirt004": {
+      name: "P46 Oversized Baggy Fit Drop Shoulder Cool and Stylish Latest Graphic Printed Design Half Sleeve T-Shirt for Men (Available Sizes: S to 2XL)",
+      price: 999,
+      image: "p4.jpg",
+      description: "A premium quality cotton tee with stylish fit and breathable fabric. Perfect for summer and casual wear."
+    },
+    // Add more products here
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("id");
+
+  const product = products[productId];
+
+  if (product) {
+    document.getElementById("productName").innerText = product.name;
+    document.getElementById("productPrice").innerText = "Price: ₹" + product.price;
+    document.getElementById("productImage").src = product.image;
+    document.getElementById("productDesc").innerText = product.description;
+  } else {
+    document.body.innerHTML = "<h2>Product not found!</h2>";
+  }
+
+  function addToCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const item = {
+      id: productId,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      quantity: 1
+    };
+
+    // Check if item already in cart
+    const existing = cart.find(p => p.id === productId);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push(item);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(product.name + " added to cart!");
+  }
+
+  
+</script>
+
+</body>
+</html>
